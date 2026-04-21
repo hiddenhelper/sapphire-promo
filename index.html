@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050710;
+      font-family: 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== BACKGROUND ===== */
+    .bg-layer {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+    }
+    .bg-gradient {
+      background: linear-gradient(168deg, #050710 0%, #0b1a30 28%, #081428 58%, #050710 100%);
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(15, 82, 186, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 82, 186, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
+    .bg-vignette {
+      background: radial-gradient(ellipse at center, transparent 20%, rgba(5, 7, 16, 0.65) 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+    }
+    .orb-1 {
+      width: 520px; height: 520px;
+      top: 120px; left: -160px;
+      background: radial-gradient(circle, rgba(15, 82, 186, 0.32), transparent 70%);
+    }
+    .orb-2 {
+      width: 420px; height: 420px;
+      bottom: 260px; right: -120px;
+      background: radial-gradient(circle, rgba(30, 144, 255, 0.22), transparent 70%);
+    }
+    .orb-3 {
+      width: 480px; height: 480px;
+      top: 42%; left: 36%;
+      background: radial-gradient(circle, rgba(15, 82, 186, 0.18), transparent 70%);
+    }
+
+    .accent-line {
+      position: absolute;
+      width: 1080px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 5%, rgba(15, 82, 186, 0.25) 30%, rgba(30, 144, 255, 0.35) 50%, rgba(15, 82, 186, 0.25) 70%, transparent 95%);
+    }
+    .accent-line-top { top: 80px; }
+    .accent-line-bottom { bottom: 80px; }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      background: rgba(30, 144, 255, 0.25);
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    /* ===== SCENES ===== */
+    .scene {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(168deg, #050710 0%, #0b1a30 28%, #081428 58%, #050710 100%);
+    }
+    .scene-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 80px;
+    }
+
+    /* ===== SCENE 1: BRAND REVEAL ===== */
+    .gem-wrapper {
+      filter: drop-shadow(0 0 40px rgba(15, 82, 186, 0.7))
+             drop-shadow(0 0 80px rgba(30, 144, 255, 0.3));
+      margin-bottom: 56px;
+    }
+    .gem {
+      width: 140px;
+      height: 140px;
+      position: relative;
+      transform: rotate(45deg);
+    }
+    .gem-body {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #072a6b 0%, #0F52BA 35%, #1e90ff 65%, #7eb8ff 100%);
+      border-radius: 5px;
+      position: absolute;
+    }
+    .gem-shine {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, rgba(126, 184, 255, 0.45), rgba(255, 255, 255, 0.12));
+      border-radius: 3px;
+      position: absolute;
+      top: 36px;
+      left: 36px;
+    }
+    .s1-title {
+      font-size: 88px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 14px;
+      line-height: 1;
+    }
+    .s1-subtitle {
+      font-size: 68px;
+      font-weight: 300;
+      color: #7eb8ff;
+      letter-spacing: 22px;
+      line-height: 1;
+      margin-top: 10px;
+    }
+    .s1-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0F52BA, transparent);
+      margin-top: 36px;
+    }
+    .s1-tagline {
+      font-size: 22px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-top: 22px;
+    }
+
+    /* ===== SCENE 2: VALUE PROP ===== */
+    .s2-small {
+      font-size: 28px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 14px;
+      text-transform: uppercase;
+    }
+    .s2-large {
+      font-size: 96px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-top: 14px;
+    }
+    .s2-accent {
+      font-size: 116px;
+      font-weight: 900;
+      color: #1e90ff;
+      line-height: 1;
+      margin-top: 6px;
+      text-shadow: 0 0 40px rgba(30, 144, 255, 0.35);
+    }
+    .s2-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0F52BA, transparent);
+      margin-top: 40px;
+    }
+
+    /* ===== SCENE 3: SERVICES ===== */
+    .s3-header {
+      font-size: 30px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.42);
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      margin-bottom: 52px;
+    }
+    .s3-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      max-width: 920px;
+    }
+    .s3-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 46px;
+      border: 1px solid rgba(15, 82, 186, 0.35);
+      border-radius: 60px;
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 4px;
+      background: rgba(15, 82, 186, 0.06);
+    }
+    .s3-tag-glow {
+      border-color: rgba(30, 144, 255, 0.5);
+      background: rgba(30, 144, 255, 0.1);
+      color: #7eb8ff;
+      box-shadow: 0 0 24px rgba(30, 144, 255, 0.15);
+    }
+    .s3-desc {
+      font-size: 24px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 46px;
+      letter-spacing: 2px;
+    }
+
+    /* ===== SCENE 4: CTA ===== */
+    .s4-label {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1e90ff;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+    }
+    .s4-headline {
+      font-size: 70px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.08;
+      margin-top: 12px;
+    }
+    .s4-headline-big {
+      font-size: 88px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      margin-top: 4px;
+    }
+    .s4-divider {
+      width: 60px;
+      height: 2px;
+      background: #0F52BA;
+      margin-top: 44px;
+    }
+    .s4-gem {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0F52BA, #1e90ff);
+      transform: rotate(45deg);
+      border-radius: 3px;
+      margin-top: 34px;
+      filter: drop-shadow(0 0 16px rgba(15, 82, 186, 0.5));
+    }
+    .s4-url {
+      font-size: 32px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 2px;
+      margin-top: 30px;
+    }
+    .s4-cta {
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+
+    /* ===== GRAIN ===== */
+    .grain-tex {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 512px 512px;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="20"
+    data-width="1080"
+    data-height="1920"
+  >
+
+    <!-- ===== BACKGROUND LAYER (0-20s) ===== -->
+    <div id="bg" class="clip" data-start="0" data-duration="20" data-track-index="0"
+      style="position: absolute; width: 1080px; height: 1920px; z-index: 0;">
+      <div class="bg-layer bg-gradient"></div>
+      <div id="bg-grid" class="bg-layer bg-grid" style="opacity: 0;"></div>
+      <div id="orb1" class="orb orb-1" style="opacity: 0;"></div>
+      <div id="orb2" class="orb orb-2" style="opacity: 0;"></div>
+      <div id="orb3" class="orb orb-3" style="opacity: 0;"></div>
+      <!-- Floating particles -->
+      <div class="particle" id="p1" style="left: 140px; top: 1650px; width: 8px; height: 8px; opacity: 0;"></div>
+      <div class="particle" id="p2" style="left: 420px; top: 1450px; width: 6px; height: 6px; opacity: 0;"></div>
+      <div class="particle" id="p3" style="left: 800px; top: 1750px; width: 10px; height: 10px; opacity: 0;"></div>
+      <div class="particle" id="p4" style="left: 620px; top: 1350px; width: 5px; height: 5px; opacity: 0;"></div>
+      <div class="particle" id="p5" style="left: 260px; top: 1550px; width: 7px; height: 7px; opacity: 0;"></div>
+      <div class="particle" id="p6" style="left: 900px; top: 1200px; width: 6px; height: 6px; opacity: 0;"></div>
+      <div class="bg-layer bg-vignette"></div>
+      <div id="accent-top" class="accent-line accent-line-top" style="opacity: 0;"></div>
+      <div id="accent-bot" class="accent-line accent-line-bottom" style="opacity: 0;"></div>
+    </div>
+
+    <!-- ===== SCENE 1: BRAND REVEAL (0-5.3s) ===== -->
+    <div id="scene1" class="clip scene" data-start="0" data-duration="5.3" data-track-index="1"
+      style="z-index: 1; opacity: 0;">
+      <div class="scene-content">
+        <div id="s1-gem" class="gem-wrapper">
+          <div class="gem">
+            <div class="gem-body"></div>
+            <div class="gem-shine"></div>
+          </div>
+        </div>
+        <div id="s1-title" class="s1-title">SAPPHIRE</div>
+        <div id="s1-subtitle" class="s1-subtitle">STUDIOS</div>
+        <div id="s1-line" class="s1-line"></div>
+        <div id="s1-tagline" class="s1-tagline">Performance Creative Agency</div>
+      </div>
+    </div>
+
+    <!-- ===== SCENE 2: VALUE PROP (4.5-10.3s) ===== -->
+    <div id="scene2" class="clip scene" data-start="4.5" data-duration="5.8" data-track-index="2"
+      style="z-index: 2; opacity: 0;">
+      <div class="scene-overlay"></div>
+      <div class="scene-content">
+        <div id="s2-small" class="s2-small">We Create</div>
+        <div id="s2-large" class="s2-large">ADS THAT</div>
+        <div id="s2-accent" class="s2-accent">CONVERT</div>
+        <div id="s2-line" class="s2-line"></div>
+      </div>
+    </div>
+
+    <!-- ===== SCENE 3: SERVICES (9.5-15.3s) ===== -->
+    <div id="scene3" class="clip scene" data-start="9.5" data-duration="5.8" data-track-index="3"
+      style="z-index: 3; opacity: 0;">
+      <div class="scene-overlay"></div>
+      <div class="scene-content">
+        <div id="s3-header" class="s3-header">Our Craft</div>
+        <div id="s3-line" class="s1-line" style="margin-top: 0; margin-bottom: 48px;"></div>
+        <div class="s3-grid">
+          <div class="s3-tag" id="s3-t1">UGC</div>
+          <div class="s3-tag" id="s3-t2">PGC</div>
+          <div class="s3-tag s3-tag-glow" id="s3-t3">AIGC</div>
+          <div class="s3-tag" id="s3-t4">CGI</div>
+          <div class="s3-tag s3-tag-glow" id="s3-t5">ANIMATION</div>
+        </div>
+        <div id="s3-desc" class="s3-desc">High-impact creative at scale</div>
+      </div>
+    </div>
+
+    <!-- ===== SCENE 4: CTA (14.5-20s) ===== -->
+    <div id="scene4" class="clip scene" data-start="14.5" data-duration="5.5" data-track-index="4"
+      style="z-index: 4; opacity: 0;">
+      <div class="scene-overlay"></div>
+      <div class="scene-content">
+        <div id="s4-label" class="s4-label">Data-Backed</div>
+        <div id="s4-headline" class="s4-headline">HIGH-CONVERTING</div>
+        <div id="s4-big" class="s4-headline-big">ADS</div>
+        <div id="s4-divider" class="s4-divider"></div>
+        <div id="s4-gem" class="s4-gem"></div>
+        <div id="s4-url" class="s4-url">sapphirestudios.co</div>
+        <div id="s4-cta" class="s4-cta">Explore More</div>
+      </div>
+    </div>
+
+    <!-- ===== GRAIN OVERLAY (0-20s) ===== -->
+    <div id="grain" class="clip" data-start="0" data-duration="20" data-track-index="5"
+      style="position: absolute; z-index: 10; pointer-events: none;">
+      <div class="grain-tex"></div>
+    </div>
+
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    /* ========== BACKGROUND ========== */
+    tl.to("#bg-grid", { opacity: 1, duration: 2.5, ease: "power2.out" }, 0);
+    tl.to("#orb1", { opacity: 1, duration: 2, ease: "sine.out" }, 0.2);
+    tl.to("#orb2", { opacity: 1, duration: 2, ease: "sine.out" }, 0.7);
+    tl.to("#orb3", { opacity: 1, duration: 2, ease: "sine.out" }, 1.0);
+    tl.to("#accent-top", { opacity: 1, duration: 1.5, ease: "power2.out" }, 0.4);
+    tl.to("#accent-bot", { opacity: 1, duration: 1.5, ease: "power2.out" }, 0.4);
+
+    /* Ambient orb drift */
+    tl.to("#orb1", { x: 100, y: 80, duration: 19.5, ease: "sine.inOut" }, 0);
+    tl.to("#orb2", { x: -80, y: -110, duration: 19.5, ease: "sine.inOut" }, 0);
+    tl.to("#orb3", { scale: 1.35, x: -50, duration: 19.5, ease: "sine.inOut" }, 0);
+
+    /* Floating particles rise */
+    tl.to("#p1", { opacity: 0.35, duration: 1, ease: "sine.out" }, 0.5);
+    tl.to("#p1", { y: -1900, duration: 18, ease: "none" }, 0.5);
+    tl.to("#p2", { opacity: 0.3, duration: 1, ease: "sine.out" }, 1.2);
+    tl.to("#p2", { y: -1800, duration: 17, ease: "none" }, 1.2);
+    tl.to("#p3", { opacity: 0.25, duration: 1, ease: "sine.out" }, 0.8);
+    tl.to("#p3", { y: -2000, duration: 18.5, ease: "none" }, 0.8);
+    tl.to("#p4", { opacity: 0.3, duration: 1, ease: "sine.out" }, 2.0);
+    tl.to("#p4", { y: -1700, duration: 16, ease: "none" }, 2.0);
+    tl.to("#p5", { opacity: 0.28, duration: 1, ease: "sine.out" }, 1.5);
+    tl.to("#p5", { y: -1850, duration: 17.5, ease: "none" }, 1.5);
+    tl.to("#p6", { opacity: 0.22, duration: 1, ease: "sine.out" }, 0.3);
+    tl.to("#p6", { y: -1600, duration: 18, ease: "none" }, 0.3);
+
+    /* ========== SCENE 1: BRAND REVEAL ========== */
+    tl.set("#scene1", { opacity: 1 }, 0);
+
+    /* Gem entrance: scale up + rotate */
+    tl.from("#s1-gem", { scale: 0, duration: 1.2, ease: "expo.out" }, 0.2);
+    tl.from("#s1-gem .gem", { rotation: -90, duration: 1.4, ease: "expo.out" }, 0.2);
+
+    /* Text entrances */
+    tl.from("#s1-title", { y: 50, opacity: 0, duration: 0.8, ease: "power3.out" }, 1.0);
+    tl.from("#s1-subtitle", { y: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, 1.35);
+    tl.from("#s1-line", { scaleX: 0, duration: 0.6, ease: "power2.out" }, 1.8);
+    tl.from("#s1-tagline", { opacity: 0, y: 12, duration: 0.6, ease: "power2.out" }, 2.1);
+
+    /* Gem glow pulse */
+    tl.to("#s1-gem", {
+      filter: "drop-shadow(0 0 60px rgba(15, 82, 186, 1)) drop-shadow(0 0 110px rgba(30, 144, 255, 0.5))",
+      duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1
+    }, 2.8);
+
+    /* Subtle gem breathe */
+    tl.to("#s1-gem .gem", { scale: 1.06, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.8);
+
+    /* ========== SCENE 2: VALUE PROP ========== */
+    tl.to("#scene2", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 4.5);
+
+    tl.from("#s2-small", { x: -50, opacity: 0, duration: 0.6, ease: "power3.out" }, 5.0);
+    tl.from("#s2-large", { y: 70, opacity: 0, duration: 0.7, ease: "expo.out" }, 5.35);
+    tl.from("#s2-accent", { scale: 0.55, opacity: 0, duration: 0.65, ease: "back.out(1.7)" }, 5.85);
+    tl.from("#s2-line", { scaleX: 0, duration: 0.5, ease: "power2.out" }, 6.4);
+
+    /* CONVERT text glow pulse */
+    tl.to("#s2-accent", {
+      textShadow: "0 0 60px rgba(30, 144, 255, 0.55), 0 0 120px rgba(30, 144, 255, 0.25)",
+      duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1
+    }, 7.0);
+
+    /* Subtle breathe on scene 2 content */
+    tl.to("#scene2 .scene-content", { scale: 1.012, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.5);
+
+    /* ========== SCENE 3: SERVICES ========== */
+    tl.to("#scene3", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 9.5);
+
+    tl.from("#s3-header", { y: -30, opacity: 0, duration: 0.6, ease: "power3.out" }, 10.0);
+    tl.from("#s3-line", { scaleX: 0, duration: 0.5, ease: "power2.out" }, 10.3);
+
+    /* Service tags stagger in */
+    tl.from("#s3-t1", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 10.5);
+    tl.from("#s3-t2", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 10.7);
+    tl.from("#s3-t3", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 10.9);
+    tl.from("#s3-t4", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 11.1);
+    tl.from("#s3-t5", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 11.3);
+
+    tl.from("#s3-desc", { opacity: 0, y: 18, duration: 0.5, ease: "power2.out" }, 11.8);
+
+    /* Subtle tag glow pulse on highlighted tags */
+    tl.to("#s3-t3", {
+      boxShadow: "0 0 30px rgba(30, 144, 255, 0.25)",
+      duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1
+    }, 12.2);
+    tl.to("#s3-t5", {
+      boxShadow: "0 0 30px rgba(30, 144, 255, 0.25)",
+      duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1
+    }, 12.4);
+
+    /* ========== SCENE 4: CTA ========== */
+    tl.to("#scene4", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 14.5);
+
+    tl.from("#s4-label", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 15.0);
+    tl.from("#s4-headline", { y: 50, opacity: 0, duration: 0.7, ease: "expo.out" }, 15.35);
+    tl.from("#s4-big", { scale: 0.7, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 15.75);
+    tl.from("#s4-divider", { scaleX: 0, duration: 0.4, ease: "power2.out" }, 16.2);
+    tl.from("#s4-gem", { scale: 0, rotation: -90, duration: 0.6, ease: "expo.out" }, 16.5);
+    tl.from("#s4-url", { y: 25, opacity: 0, duration: 0.5, ease: "power3.out" }, 17.0);
+    tl.from("#s4-cta", { opacity: 0, duration: 0.5, ease: "power2.out" }, 17.35);
+
+    /* CTA gem glow */
+    tl.to("#s4-gem", {
+      filter: "drop-shadow(0 0 28px rgba(15, 82, 186, 0.8)) drop-shadow(0 0 50px rgba(30, 144, 255, 0.3))",
+      duration: 1, ease: "sine.inOut", yoyo: true, repeat: 1
+    }, 17.5);
+
+    /* Final scene fade out (only final scene animates out) */
+    tl.to("#scene4 .scene-content", { opacity: 0, y: -15, duration: 0.8, ease: "power2.in" }, 19.0);
+
+    /* Background fade out for clean ending */
+    tl.to("#bg", { opacity: 0, duration: 0.7, ease: "power2.in" }, 19.2);
+
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
