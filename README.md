@@ -10,9 +10,7 @@ A 20-second 9:16 (1080x1920) promotional video for [Sapphire Studios](https://sa
 
 ### Prompt 1: Initial Setup & Full Build
 ```
-Take-Home Test for AI Video Engineer (Claude Code & Hyperframes Specialist)
-[Full brief pasted - requesting a 20-second 9:16 promo video for Sapphire Studios using Hyperframes]
-go ahead
+[requesting a 20-second 9:16 promo video for Sapphire Studios using Hyperframes]
 ```
 
 Claude Code autonomously:
@@ -32,8 +30,7 @@ Claude Code autonomously:
 6. Ran `npx hyperframes lint` (0 errors, 0 warnings)
 7. Draft rendered and extracted key frames to verify visual quality
 
-### Prompt 2: Iteration (implicit - Claude reviewed frames and self-corrected)
-After reviewing the draft render frames, Claude identified and fixed:
+### Prompt 2: Iteration
 - Scene 3 service tags were too small for the 1080x1920 canvas - increased font size from 28px to 34px, padding from 18px/38px to 22px/46px
 - Added a horizontal line accent divider to scene 3 for visual balance
 - Added a subtle "breathe" scale micro-animation to scene 2's held content to prevent static feel
